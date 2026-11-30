@@ -268,36 +268,6 @@ The three masks are OR-ed, then cleaned with a 5×5 elliptical **closing** (fill
 
 ---
 
-## Troubleshooting
-
-**`UnidentifiedImageError` / cannot open `.HEIC`**
-`pillow-heif` must be installed *and* registered: `pillow_heif.register_heif_opener()` is called at the top of each loader. Reinstall with `pip install --upgrade pillow-heif`.
-
-**EfficientNetB0 stuck at 50 % accuracy**
-Keras' `EfficientNetB0` includes its own rescaling layer and expects inputs in `[0, 255]`. If images are divided by 255 before the model (as they are for CustomCNN/MobileNetV2), the network sees near-black inputs and predicts a constant class. Fix by feeding un-normalised pixels to EfficientNet, or by unfreezing the top blocks with a lower learning rate (e.g. 1e-4).
-
-**Out-of-memory on GPU**
-Reduce `batch_size` in `train.py` (default 16) or set `os.environ["TF_FORCE_GPU_ALLOW_GROWTH"] = "true"`.
-
-**`FileNotFoundError` for the dataset**
-Update the hard-coded path at the bottom of the script you are running (see [Usage](#usage)).
-
----
-
-## Roadmap
-
-- [ ] Replace hard-coded paths with CLI arguments (`argparse`)
-- [ ] Fix EfficientNetB0 input scaling and fine-tune the top blocks
-- [ ] Add k-fold cross-validation for more reliable metrics
-- [ ] Export the MobileNetV2 model to TFLite for on-device inference
-- [ ] Grad-CAM visualisations to show which regions drive the "Diseased" prediction
-
----
-
-## License
-
-No license has been specified yet. All rights reserved by the author until one is added.
-
 ## Author
 
-**Tanmay Mandal** — [@Tanmayman0896](https://github.com/Tanmayman0896)
+**Tanmoy Mandal** — [@Tanmayman0896](https://github.com/Tanmayman0896)
