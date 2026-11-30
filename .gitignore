@@ -1,0 +1,33 @@
+# Datasets (too large for git — see README for how to regenerate)
+augmented_dataset/
+Euphorbia_Dataset/
+outputs/
+
+# Trained models / checkpoints
+*.h5
+*.keras
+*.hdf5
+*.ckpt
+*.pb
+saved_model/
+checkpoints/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
